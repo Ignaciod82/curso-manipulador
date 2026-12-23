@@ -4,8 +4,16 @@
 <script data-goatcounter="https://operadoradigital.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script></head><body>
 <header><a href="/">Curso gratis de manipulador de alimentos</a></header><main><h1>Certificado: todavía no lo emitimos</h1>
-<p>Gracias por querer el certificado: contamos cuántas personas lo piden (sin guardar ningún dato tuyo) para decidir si lo ofrecemos.</p>
+<p><strong>Ayúdanos a decidir con un toque.</strong> Si lo emitiéramos, ¿qué elegirías? No pagas nada ni te pedimos ningún dato: solo contamos las respuestas.</p>
+<div id="voto"><button class="op" type="button" data-v="12">Certificado de manipulador, 12&nbsp;€</button>
+<button class="op" type="button" data-v="17-alergenos">Manipulador y alérgenos, 17&nbsp;€</button>
+<button class="op" type="button" data-v="gratis">Solo si es gratis</button></div><div id="gracias" aria-live="polite"></div>
+<script>
+document.querySelectorAll('#voto button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#voto button').forEach(x=>x.disabled=true);b.classList.add('bien');
+document.getElementById('gracias').innerHTML='<div class="clave"><strong>Gracias, anotado.</strong> No has comprado nada.</div>';
+try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'manipulador-certificado-'+b.dataset.v,event:true})}catch(e){}});
+</script>
 <p>Hoy no podemos dártelo. Si tu empresa necesita que acredites la formación, pídele que te diga con qué entidad la hace: la responsabilidad de formarte es suya.</p>
-<p>Si lo ofrecemos más adelante, será de pago, lo anunciaremos aquí con su precio y servirá también para quien ya haya aprobado.</p>
+<p>Si lo ofrecemos más adelante, será en un solo pago, sin suscripción, y lo anunciaremos aquí.</p>
 <p><a class="btn sec" href="/">Volver al temario</a></p></main>
 <footer>Curso de manipulador de alimentos gratis es un proyecto de Operadora Digital. Formación no reglada; sin vínculo con AESAN ni con ninguna administración. Contenido revisado el 23 de diciembre de 2026 con fuentes oficiales citadas en cada lección. <a href="/aviso.html">Aviso y privacidad</a>.</footer></body></html>

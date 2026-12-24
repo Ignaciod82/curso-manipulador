@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprobar un certificado de manipulador</title><meta name="description" content="Comprueba si un certificado del curso es auténtico."><link rel="canonical" href="https://manipulador.operadoradigital.es/comprobar.html">
+<link rel="stylesheet" href="/estilo.css">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"></head><body>
+<header><a href="/">Manipulador de alimentos</a><nav><a href="/#temario">Temario</a><a href="/examen.html">Examen</a><a href="/certificado.html">Certificado</a></nav></header><main><h1>Comprobar un certificado</h1><p>Escribe el código que aparece junto al QR.</p>
+<form id="f"><label for="c">Código del certificado</label><input id="c" autocomplete="off" maxlength="14" placeholder="XXXXX-XXXXX" style="font:inherit;padding:12px;width:100%;max-width:18rem;border:2px solid #cfd6df;border-radius:8px;text-transform:uppercase"> <p><button class="btn">Comprobar</button></p></form><div id="r" aria-live="polite"></div>
+<p><small>Certificado privado de formación no reglada. No es un título oficial. Comprueba que el nombre coincide con el del documento de identidad.</small></p>
+<script>
+const API="https://certificados.iapararestaurantes-es.workers.dev",R=document.getElementById('r'),C=document.getElementById('c');
+async function ver(){R.innerHTML='<p>Buscando…</p>';let d;try{d=await(await fetch(API+'/comprobar?c='+encodeURIComponent(C.value))).json()}catch(e){d={error:1}}
+if(d.valido){R.innerHTML='<div class="clave"><strong>Auténtico.</strong> Emitido a nombre de <strong id="n"></strong> el <span id="d"></span>.'+(d.prueba?' <strong>Es una prueba, sin valor.</strong>':'')+'</div>';document.getElementById('n').textContent=d.n;document.getElementById('d').textContent=d.f}
+else R.innerHTML='<div class="aviso">'+(d.anulado?'<strong>Anulado.</strong> Este certificado ya no es válido.':d.error==='formato'?'El código tiene 10 letras y números.':d.error?'No se ha podido comprobar ahora. Prueba en un minuto.':'<strong>No existe.</strong> Revisa el código. Si acaba de emitirse, espera un minuto.')+'</div>'}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();ver()};const q=new URLSearchParams(location.search).get('c');if(q){C.value=q;ver()}
+</script></main>
+<footer>Curso de manipulador de alimentos gratis es un proyecto de Operadora Digital. Formación no reglada; sin vínculo con AESAN ni con ninguna administración. Contenido revisado el 23 de diciembre de 2026 con fuentes oficiales citadas en cada lección. <a href="/aviso.html">Aviso y privacidad</a>.</footer></body></html>

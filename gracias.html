@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu certificado</title><meta name="description" content="Descarga de tu certificado."><link rel="canonical" href="https://manipulador.operadoradigital.es/gracias.html">
+<link rel="stylesheet" href="/estilo.css">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"></head><body>
+<header><a href="/">Manipulador de alimentos</a><nav><a href="/#temario">Temario</a><a href="/examen.html">Examen</a><a href="/certificado.html">Certificado</a></nav></header><main><h1>Tu certificado</h1><div id="r" aria-live="polite"><p>Comprobando el pago…</p></div>
+<script src="/cert/pdf-lib.min.js"></script><script src="/cert/fontkit.umd.min.js"></script><script src="/cert/qrcode.js"></script><script src="/cert/certificado.js"></script>
+<script>
+const API="https://certificados.iapararestaurantes-es.workers.dev",R=document.getElementById('r'),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k)||'':localStorage.setItem(k,v)}catch(e){return ''}};
+let s=new URLSearchParams(location.search).get('s')||ls('pago');if(/^cs_/.test(s))ls('pago',s);
+const caja=(c,t)=>{R.innerHTML='<div class="'+c+'">'+t+'</div>'},ayuda=' Escríbenos a <a href="mailto:iapararestaurantes.es@gmail.com">iapararestaurantes.es@gmail.com</a> con el correo que usaste al pagar y lo resolvemos.';
+const otra='<p><button class="btn" type="button" onclick="pedir()">Probar otra vez</button></p>';
+const M={'sin-pagar':'El pago no consta como terminado. Si acabas de pagar, espera un minuto.'+otra,'falta-examen':'<strong>El pago está hecho; falta el examen.</strong> Apruébalo en este mismo navegador y vuelve aquí.<p><a class="btn" href="/examen.html">Hacer el examen</a></p>','anulado':'Este pago está devuelto y el certificado, anulado.','falta-nombre':'El pago está hecho, pero no nos ha llegado tu nombre.'+ayuda,'no-existe':'No encontramos ese pago.'+ayuda};
+async function pedir(){if(!/^cs_/.test(s)){caja('aviso','Aquí sale tu certificado después de pagar. Si ya pagaste, abre esta página en el mismo navegador.'+ayuda);return}
+R.innerHTML='<p>Comprobando el pago…</p>';let d;
+try{const q=await fetch(API+'/emitir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s,ex:ls('ex')})});d=await q.json()}catch(e){d={error:'red'}}
+if(d.error){caja('aviso',M[d.error]||'No hemos podido comprobarlo ahora. Tu pago no se pierde.'+otra+ayuda);return}
+caja('clave','<strong>Listo.</strong> A nombre de <strong id="nom"></strong>, código <strong>'+d.c+'</strong>.<p id="pdf">Preparando el PDF…</p><small>Guarda el PDF. Si lo pierdes, vuelve a esta página en este navegador. ¿El nombre está mal? No pagues otra vez.'+ayuda+'</small>');
+document.getElementById('nom').textContent=d.n;
+try{const u=URL.createObjectURL(await certificadoPDF(d)),a=document.createElement('a');a.className='btn';a.href=u;a.download='certificado-manipulador-'+d.c+'.pdf';a.id='baja';a.textContent='Descargar el certificado (PDF)';document.getElementById('pdf').replaceChildren(a)}
+catch(e){document.getElementById('pdf').innerHTML='No se ha podido crear el PDF. Tu certificado ya está emitido.'+otra}}
+pedir();
+</script></main>
+<footer>Curso de manipulador de alimentos gratis es un proyecto de Operadora Digital. Formación no reglada; sin vínculo con AESAN ni con ninguna administración. Contenido revisado el 23 de diciembre de 2026 con fuentes oficiales citadas en cada lección. <a href="/aviso.html">Aviso y privacidad</a>.</footer></body></html>

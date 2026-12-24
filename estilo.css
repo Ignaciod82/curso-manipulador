@@ -14,3 +14,16 @@ label{display:block;padding:4px 0;cursor:pointer}.ok{color:#0f7a3a;font-weight:7
 .op{display:block;width:100%;text-align:left;font:inherit;padding:14px 16px;margin:10px 0;border:2px solid #cfd6df;border-radius:10px;background:#fff;color:inherit;cursor:pointer}.op:hover:enabled,.op:focus-visible{border-color:#0f5c4a}.op.bien{border-color:#0f7a3a;background:#e7f4ef;color:inherit}.op.no{border-color:#b3261e;background:#fdecea;color:#7a1a14}
 progress{width:100%;height:10px;accent-color:#0f5c4a}.paso{margin:18px 0 4px;color:#5a6472}#preg:focus,#res:focus{outline:0}
 footer{max-width:760px;margin:0 auto;padding:16px 18px;font-size:.85rem;color:#5a6472}
+/* v2, 24/12/2026: portada de escuela */
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(18px,calc((100% - 1060px)/2))}header nav a{font-weight:500;margin-left:18px}
+a{color:#0f5c4a}h1,h2{letter-spacing:-.01em;text-wrap:balance}:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
+main.ancho{max-width:none;padding:0;background:#fff}main.ancho>section{max-width:1060px;margin:0 auto;padding:44px 18px}
+.hero{display:grid;gap:30px;align-items:center}.hero h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.12;margin:0 0 .45em}.hero p{font-size:1.1rem;max-width:33rem}
+.modelo{width:100%;height:auto;display:block;border:1px solid #cfd6df;box-shadow:0 10px 30px rgba(20,40,35,.13)}figure{margin:0}figcaption{font-size:.88rem;color:#5a6472;margin-top:10px}
+main.ancho h2{font-size:1.65rem;line-height:1.2;margin:0 0 .7em}.franja{background:#eef4f1;max-width:none!important}.franja>div{max-width:1024px;margin:0 auto}
+ol.temario{list-style:none;padding:0;margin:0;border-top:1px solid #cfd6df}ol.temario a{display:grid;grid-template-columns:2.2rem 1fr;gap:4px 10px;padding:15px 4px;border-bottom:1px solid #cfd6df;color:inherit;text-decoration:none}ol.temario a:hover{background:#f3f7f5}
+ol.temario b{color:#0f5c4a;font-variant-numeric:tabular-nums}ol.temario strong{display:block;line-height:1.35}ol.temario small{color:#5a6472}
+dl.trato{display:grid;gap:0 40px;margin:0}dl.trato div{padding:14px 0;border-top:1px solid #bfd2ca}dt{font-weight:700}dd{margin:2px 0 0}
+.precio{font-size:2.4rem;font-weight:800;line-height:1;margin:0 0 10px}footer{max-width:1060px}
+@media(min-width:800px){.hero{grid-template-columns:1fr 1.05fr;gap:52px}ol.temario{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}dl.trato{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){header nav a:first-child{display:none}}
